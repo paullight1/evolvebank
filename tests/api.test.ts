@@ -17,6 +17,7 @@ test('HTTP API executes isolated sandbox flows and authenticates provider callba
     return {res,data:await res.json() as any};
   };
   try {
+    assert.deepEqual((await request('/brand')).data, { name: 'Evolve Bank', monogram: 'EV', accent: '#087443' });
     assert.equal((await request('/dashboard')).res.status,401);
     assert.equal((await request('/sandbox/sessions',{},undefined,undefined,{Origin:'https://attacker.example'})).res.status,403);
     const mixedCase = await fetch(`${base}/API/sandbox/sessions`,{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://attacker.example'},body:'{}'});

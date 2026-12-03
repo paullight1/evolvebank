@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { portalBrand, type PortalBrand } from '../../../packages/banking/brand.js';
 import { Body, Catch, Controller, Delete, Get, HttpException, Inject, Module, Param, Post, Req, Res, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -13,7 +14,7 @@ import { signProviderEvent, verifyProviderEvent, WebhookError } from './webhooks
 export interface ApiDependencies { store: Store; ledger: Ledger; banking: BankingService; sessions: Sessions; }
 export interface ApiConfig {
   webhookSecret: string; trustedOrigins: string[]; cookieSecure?: boolean;
-  staticDirectory?: string; health?: () => Promise<void>; rateLimit?: number;
+  brand?: PortalBrand; staticDirectory?: string; health?: () => Promise<void>; rateLimit?: number;
 }
 type RawRequest = Request & { rawBody?: Buffer };
 type Dependencies = ApiDependencies & { config: ApiConfig };
@@ -59,6 +60,7 @@ class BankingController {
     if (!session) fault(401, 'SESSION_REQUIRED', 'Open a sandbox session to continue');
     return session.customerId;
   }
+  @Get('brand') brand() { return this.deps.config.brand ?? portalBrand({}); }
   @Get('health') async health() {
     await this.deps.config.health?.();
     await this.deps.ledger.health();
