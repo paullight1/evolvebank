@@ -59,6 +59,10 @@ services:
     build: .
     environment:
       APP_ENV: sandbox
+      BRAND_LOGO_FILE: ${BRAND_LOGO_FILE:-}
+      BRAND_NAME: ${BRAND_NAME:-Evolve Bank}
+      BRAND_MONOGRAM: ${BRAND_MONOGRAM:-}
+      BRAND_ACCENT: "${BRAND_ACCENT:-#087443}"
       HOST: 0.0.0.0
       PORT: "3000"
       DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/evolve

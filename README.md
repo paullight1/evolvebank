@@ -45,6 +45,20 @@ docker compose up --build --wait
 
 Setup generates fresh local secrets in the ignored `.env` file and preserves an existing configuration. The first container build compiles the pinned Blnk source; subsequent builds reuse the cache. Only the application is exposed, on loopback port 3000. `docker compose stop` preserves the PostgreSQL and Redis volumes.
 
+### Brand a partner sandbox
+
+Run one independent Compose project per partner with its own volumes, origin and secrets. Set `BRAND_NAME`, `BRAND_MONOGRAM` and `BRAND_ACCENT` in its generated `.env`, then run `docker compose up -d app` to apply changes. For example:
+
+```dotenv
+BRAND_NAME="Harbor Finance"
+BRAND_MONOGRAM=HF
+BRAND_ACCENT="#26478A"
+```
+
+To use a logo, mount a partner PNG into the app container as a read-only file and set `BRAND_LOGO_FILE` to its container path. Use a square image up to 64 KiB. Without a logo, the portal displays the monogram.
+
+The API publishes the public identity at `GET /api/brand`. The portal applies them to the welcome screen, navigation, wallet cards, controls and browser title. Use a six-digit accent with at least 4.5:1 contrast against white. Quote hex colours in dotenv files. Keep the simulation notices in all partner deployments.
+
 ### Try the complete flow
 
 1. Select **Open sandbox** to create an isolated anonymous demo customer.

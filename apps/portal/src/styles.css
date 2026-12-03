@@ -26,3 +26,23 @@
 .status.completed{color:#3b6d30}.status.pending,.status.processing{color:#876918}.status.failed{color:#855f4a}.status.review{color:#974f42}
 .wallet-currency small,.wallet-demo,.wallet-balance>span,.wallet-foot>span{color:#6b805f}.primary-wallet .wallet-currency small,.primary-wallet .wallet-balance>span,.primary-wallet .wallet-foot>span{color:#c1ddc6}.primary-wallet .wallet-demo{color:#c7dec8}
 .journey>p,.journey li button>span,.journey-foot{color:#6e815e}.journey .eyebrow{color:#5e794b}.quick-actions small{color:#6d7d63}.sandbox-note p,.sandbox-note>span{color:#697b60}
+
+:root {
+  --green-hover: color-mix(in srgb, var(--green), black 20%);
+  --brand-tint: color-mix(in srgb, var(--green) 8%, white);
+}
+.brand { max-width: 100%; width: fit-content; min-width: 0; overflow-wrap: anywhere; }
+.brand-mark { flex: none; font-size: 14px; letter-spacing: 0; }
+.mini-brand { overflow-wrap: anywhere; }
+.wallet-card.primary-wallet, .illustration-card {
+  background: linear-gradient(120deg, var(--green-hover), var(--green));
+  border-color: var(--green-hover);
+}
+.nav-item.active, .button.secondary { background: var(--brand-tint); color: var(--green); }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline-color: var(--green); }
+@media (max-width: 720px) {
+  .sidebar .brand { max-width: calc(100% - 62px); }
+  .welcome-top { gap: 12px; flex-wrap: wrap; }
+}
+
+.partner-logo { object-fit: contain; flex: none; }

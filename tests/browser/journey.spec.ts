@@ -4,7 +4,7 @@ test('customer completes success and failure flows with no overflow', async ({pa
   const pageErrors:string[]=[]; page.on('pageerror',error=>pageErrors.push(error.message));
   await page.goto('/');
   await page.getByRole('button',{name:'Open sandbox',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'A world of possibilities.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Wallet overview'})).toBeVisible();
   await expect(page.getByText('Simulated funds only. No real bank accounts or payments.')).toBeVisible();
   await page.screenshot({path:info.outputPath('overview.png'),fullPage:true});
   await page.getByRole('button',{name:'Add demo dollars',exact:true}).click();
@@ -58,9 +58,23 @@ test('a lost funding response is recovered after reload without a second deposit
   await expect(page.getByRole('button',{name:'Retry original request',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Retry original request',exact:true})).toBeEnabled();
   await page.reload();
-  await expect(page.getByRole('heading',{name:'A world of possibilities.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Wallet overview'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Retry original request',exact:true})).toHaveCount(0);
   const dashboard=await (await page.request.get('/api/dashboard')).json();
   expect(dashboard.operations).toHaveLength(1);
   expect(dashboard.wallets.find((w:any)=>w.currency==='USD').availableMinor).toBe('10000');
+});
+
+test('partner identity follows the customer from welcome to account', async ({page}) => {
+  await page.route('**/api/brand', route => route.fulfill({ json: {
+    name: 'Harbor Finance', monogram: 'HF', accent: '#26478A',
+  }}));
+  await page.goto('/');
+  await expect(page.getByRole('link', {name:'Harbor Finance overview'})).toBeVisible();
+  await expect(page.locator('.welcome-footer')).toContainText('Harbor Finance');
+  await expect(page.getByRole('button', {name:'Open sandbox', exact:true})).toHaveCSS('background-color', 'rgb(38, 71, 138)');
+  await page.getByRole('button', {name:'Open sandbox', exact:true}).click();
+  await expect(page).toHaveTitle('Overview · Harbor Finance Sandbox');
+  await expect(page.locator('.app-footer')).toContainText('Harbor Finance');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
